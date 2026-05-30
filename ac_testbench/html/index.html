@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>AC Test Bench</title>
+</head>
+<body>
+    <div id="app" class="hidden">
+        <div class="menu">
+            <div class="menu__header">
+                <div class="menu__title">AC&nbsp;TEST&nbsp;BENCH</div>
+                <div class="menu__sub">server-validated &middot; logged &middot; admin-only</div>
+                <button id="closeBtn" class="menu__close" title="ESC">&times;</button>
+            </div>
+
+            <div class="menu__body">
+                <!-- TELEPORT -->
+                <section class="card">
+                    <h3>Teleport</h3>
+                    <div class="row">
+                        <input id="tpX" type="number" placeholder="X" value="-269.4" />
+                        <input id="tpY" type="number" placeholder="Y" value="-955.3" />
+                        <input id="tpZ" type="number" placeholder="Z" value="31.2" />
+                    </div>
+                    <button data-action="teleport">Teleport testen</button>
+                </section>
+
+                <!-- NOCLIP -->
+                <section class="card">
+                    <h3>NoClip-Simulation</h3>
+                    <button data-action="noclip" data-state="on">NoClip AN</button>
+                    <button data-action="noclip" data-state="off">NoClip AUS</button>
+                </section>
+
+                <!-- VEHICLE -->
+                <section class="card">
+                    <h3>Vehicle Spawn</h3>
+                    <select id="vehModel">
+                        <option value="adder">adder</option>
+                        <option value="kuruma">kuruma</option>
+                        <option value="police">police</option>
+                        <option value="blista">blista</option>
+                        <option value="sultan">sultan</option>
+                    </select>
+                    <button data-action="vehicle">Fahrzeug spawnen</button>
+                </section>
+
+                <!-- WEAPON -->
+                <section class="card">
+                    <h3>Weapon Give</h3>
+                    <select id="wpnName">
+                        <option value="WEAPON_PISTOL">WEAPON_PISTOL</option>
+                        <option value="WEAPON_COMBATPISTOL">WEAPON_COMBATPISTOL</option>
+                        <option value="WEAPON_SMG">WEAPON_SMG</option>
+                        <option value="WEAPON_CARBINERIFLE">WEAPON_CARBINERIFLE</option>
+                        <option value="WEAPON_FLASHLIGHT">WEAPON_FLASHLIGHT</option>
+                    </select>
+                    <input id="wpnAmmo" type="number" placeholder="Munition" value="100" />
+                    <button data-action="weapon">Waffe geben</button>
+                </section>
+
+                <!-- MONEY -->
+                <section class="card">
+                    <h3>Money Event Test</h3>
+                    <input id="moneyAmount" type="number" placeholder="Betrag" value="5000" />
+                    <button data-action="money">Money-Event probieren</button>
+                    <p class="hint">Out-of-range = Test sollte serverseitig fehlschlagen.</p>
+                </section>
+            </div>
+
+            <div class="menu__log">
+                <div class="menu__log-title">Server-Antwort-Log</div>
+                <ul id="log"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
